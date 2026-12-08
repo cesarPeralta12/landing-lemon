@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lemon · Marketing Integral | Branding, redes y publicidad digital</title>
+<meta name="description" content="Lemon Marketing Integral: branding, gestión de redes sociales, publicidad digital, diseño web y producción audiovisual para hacer crecer tu marca.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lemon · Marketing Integral">
+<meta property="og:description" content="Exprimimos el jugo de tu marca: estrategia, diseño, contenido y publicidad digital.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2744%27 fill=%27%23000%27 stroke=%27%23F5C400%27 stroke-width=%2710%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2730%27 fill=%27%23F5C400%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;500;700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F5C400;--y2:#FFD93B;--k:#000;--k2:#0B0B0B;--k3:#151515;--w:#fff;--g:#8a8a8a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--k);color:var(--w);font-family:Inter,sans-serif;overflow-x:clip;cursor:none}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--y);color:#000}
+.brand{font-family:Comfortaa,"Varela Round",system-ui,sans-serif;font-weight:300;letter-spacing:.02em}
+
+/* cursor */
+.cur,.cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:8px;height:8px;background:var(--y)}
+.cur2{width:40px;height:40px;border:1.5px solid var(--y);transition:width .25s,height .25s,background .25s}
+.cur2.big{width:80px;height:80px;background:rgba(245,196,0,.12)}
+@media (hover:none){body{cursor:auto}.cur,.cur2{display:none}}
+
+/* loader */
+#loader{position:fixed;inset:0;background:#000;z-index:10000;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader img{width:110px;animation:float 1.2s ease-in-out infinite}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;transition:.4s}
+nav.scrolled{background:rgba(0,0,0,.8);backdrop-filter:blur(14px);padding:14px 6vw;border-bottom:1px solid #1d1d1d}
+.logo{display:flex;align-items:center;gap:10px;font-size:30px}
+.logo .li{height:42px;transition:transform .5s}.logo .lt{height:24px}
+.logo:hover .li{transform:translateY(-3px) scale(1.08)}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{font-size:14px;color:#ccc;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--y);transition:.3s}
+nav ul a:hover{color:#fff}nav ul a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:#000;font-weight:700;padding:14px 28px;border-radius:50px;font-size:15px;transition:.3s;position:relative;overflow:hidden;border:none;cursor:none}
+.btn:hover{box-shadow:0 0 40px rgba(245,196,0,.5);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #333}
+.btn.ghost:hover{border-color:var(--y);color:var(--y);box-shadow:none}
+.burger{display:none;background:none;border:none;color:#fff;font-size:26px}
+@media(max-width:860px){nav ul,nav .btn{display:none}.burger{display:block}
+ nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#000;padding:24px 6vw;gap:20px}}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:120px 6vw 60px;position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero>*:not(canvas){position:relative;z-index:1}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #2a2a2a;padding:8px 16px;border-radius:40px;font-size:13px;color:#bbb;margin-bottom:28px}
+.tag i{width:8px;height:8px;background:var(--y);border-radius:50%;animation:pulse 1.6s infinite}
+h1{font-size:clamp(44px,7vw,104px);line-height:.95;font-weight:900;letter-spacing:-.03em}
+h1 .y{color:var(--y);font-family:Comfortaa,"Varela Round",system-ui,sans-serif;font-weight:700}
+h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom}
+h1 .word span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.rot{display:inline-block;color:var(--y);border-right:4px solid var(--y);padding-right:6px;animation:blink .8s infinite}
+.hero p{color:#aaa;font-size:18px;max-width:520px;margin:30px 0 40px;line-height:1.6}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+.lemon-big{width:min(460px,80%);justify-self:center;filter:drop-shadow(0 0 60px rgba(245,196,0,.35));animation:float 6s ease-in-out infinite}
+.lemon-big .slices{transform-origin:100px 100px;animation:spin 30s linear infinite}
+.lemon-big .drop{animation:drip 2.4s ease-in infinite}
+.scroll-ind{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid #444;border-radius:20px}
+.scroll-ind::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;background:var(--y);border-radius:2px;transform:translateX(-50%);animation:scroll 1.6s infinite}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.lemon-big{order:-1;width:220px}}
+
+/* marquee */
+.marquee{background:var(--y);color:#000;padding:22px 0;overflow:hidden;transform:rotate(-2deg);margin:40px -20px;white-space:nowrap}
+.marquee div{display:inline-block;animation:marq 25s linear infinite;font-weight:900;font-size:clamp(24px,3.5vw,44px);text-transform:uppercase}
+.marquee span{margin:0 28px}
+
+section{padding:120px 6vw;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:60px}
+.kicker{color:var(--y);font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;margin-bottom:16px;display:block}
+h2{font-size:clamp(34px,5vw,68px);font-weight:900;line-height:1;letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--y);font-family:Comfortaa}
+.sec-head p{color:#999;max-width:380px;line-height:1.6}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(60px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--k3);border:1px solid #222;border-radius:24px;padding:40px 32px;position:relative;overflow:hidden;transition:border-color .3s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(245,196,0,.15),transparent 40%);opacity:0;transition:.3s}
+.card:hover{border-color:var(--y)}.card:hover::before{opacity:1}
+.card .ic{width:60px;height:60px;border-radius:16px;background:#000;border:1px solid #333;display:grid;place-items:center;font-size:28px;margin-bottom:28px;transition:.4s}
+.card:hover .ic{background:var(--y);transform:rotate(-10deg) scale(1.1)}
+.card h3{font-size:22px;margin-bottom:12px}
+.card p{color:#999;line-height:1.6;font-size:15px}
+.card .n{position:absolute;top:24px;right:28px;font-family:Comfortaa,"Varela Round",system-ui,sans-serif;color:#2a2a2a;font-size:48px;font-weight:700;transition:.3s}
+.card:hover .n{color:var(--y)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:80px 6vw;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+.stat b{font-size:clamp(40px,6vw,80px);font-weight:900;color:var(--y);display:block;font-family:Comfortaa}
+.stat span{color:#999}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:40px}}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.item{border-radius:24px;overflow:hidden;position:relative;min-height:320px;background:#111;cursor:none}
+.item:nth-child(1){grid-column:span 4}.item:nth-child(2){grid-column:span 2}
+.item:nth-child(3){grid-column:span 2}.item:nth-child(4){grid-column:span 4}
+@media(max-width:760px){.item{grid-column:span 6!important}}
+.item .bg{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.item:hover .bg{transform:scale(1.08)}
+.item .info{position:absolute;left:0;right:0;bottom:0;padding:30px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.item .info small{color:var(--y);font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+.item .info h3{font-size:26px;margin-top:6px}
+.item .arrow{position:absolute;top:24px;right:24px;width:54px;height:54px;border-radius:50%;background:var(--y);color:#000;display:grid;place-items:center;font-size:22px;transform:scale(0) rotate(-45deg);transition:.4s}
+.item:hover .arrow{transform:scale(1) rotate(0)}
+.bg1{background:radial-gradient(circle at 70% 30%,#F5C400,transparent 45%),repeating-linear-gradient(45deg,#111 0 20px,#161616 20px 40px)}
+.bg2{background:linear-gradient(160deg,#F5C400,#a88600)}
+.bg3{background:conic-gradient(from 0deg at 50% 50%,#000,#222,#F5C400,#000)}
+.bg4{background:radial-gradient(circle at 20% 80%,#F5C400 0 12%,transparent 12.5%),radial-gradient(circle at 80% 30%,#fff 0 6%,transparent 6.5%),#0d0d0d}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:0;right:0;height:2px;background:#222}
+.steps .line{position:absolute;top:30px;left:0;height:2px;background:var(--y);width:0;transition:width 2s ease}
+.steps.in .line{width:100%}
+.step{padding-right:30px;position:relative}
+.step .dot{width:60px;height:60px;border-radius:50%;background:#000;border:2px solid var(--y);display:grid;place-items:center;font-weight:900;color:var(--y);margin-bottom:24px;position:relative;z-index:1}
+.step h4{font-size:20px;margin-bottom:10px}.step p{color:#999;font-size:14px;line-height:1.6}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr;gap:40px}.steps::before,.steps .line{display:none}}
+
+/* testimonials */
+.testi{background:var(--k2);border-radius:40px;margin:0 3vw;text-align:center}
+.quote{font-size:clamp(22px,3vw,38px);font-weight:500;line-height:1.35;max-width:900px;margin:0 auto;min-height:160px;transition:opacity .4s}
+.quote b{color:var(--y)}
+.who{margin-top:30px;color:#999}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:30px}
+.dots button{width:10px;height:10px;border-radius:10px;border:none;background:#333;transition:.3s;cursor:none}
+.dots button.on{width:34px;background:var(--y)}
+
+/* cta */
+.cta-big{text-align:center;overflow:hidden}
+.cta-big h2{font-size:clamp(48px,10vw,160px)}
+.cta-big h2 span{color:var(--y);font-family:Comfortaa,"Varela Round",system-ui,sans-serif;display:inline-block;transition:transform .3s}
+.cta-big h2 span:hover{transform:rotate(-6deg) scale(1.08)}
+form{max-width:640px;margin:50px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form input,form select,form textarea{background:#0f0f0f;border:1px solid #262626;border-radius:16px;padding:18px 20px;color:#fff;font:inherit;outline:none;transition:.3s}
+form textarea{grid-column:1/-1;min-height:120px;resize:vertical}
+form select{grid-column:1/-1}
+form input:focus,form textarea:focus,form select:focus{border-color:var(--y);box-shadow:0 0 0 4px rgba(245,196,0,.12)}
+form .btn{grid-column:1/-1;justify-content:center;font-size:17px;padding:20px}
+.ok{grid-column:1/-1;color:var(--y);display:none}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+
+footer{padding:60px 6vw 40px;border-top:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px}
+.social{display:flex;gap:14px}
+.social a{width:50px;height:50px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;transition:.3s}
+.social a:hover{background:var(--y);border-color:var(--y);color:#000;transform:translateY(-4px)}
+.social svg{width:20px;height:20px;fill:currentColor}
+footer small{color:#666}
+.wa{position:fixed;right:24px;bottom:24px;z-index:90;width:60px;height:60px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 10px 30px rgba(245,196,0,.4);animation:pulse2 2s infinite}
+.wa svg{width:28px;fill:#000}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{to{transform:none}}
+@keyframes blink{50%{border-color:transparent}}
+@keyframes pulse{50%{opacity:.3;transform:scale(1.6)}}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(245,196,0,.6)}100%{box-shadow:0 0 0 22px rgba(245,196,0,0)}}
+@keyframes float{50%{transform:translateY(-20px) rotate(4deg)}}
+@keyframes drip{0%{transform:translateY(0);opacity:1}70%{transform:translateY(30px);opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes scroll{0%{opacity:0;top:6px}50%{opacity:1}100%{opacity:0;top:22px}}
+</style>
+</head>
+<body>
+
+<!-- reusable lemon -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="lemon">
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#F5C400" stroke-width="10"/>
+      <circle cx="100" cy="100" r="68" fill="#000"/>
+      <g class="slices">
+        <g fill="#F5C400">
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(2 100 100)"/>
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(47 100 100)"/>
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(92 100 100)"/>
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(137 100 100)"/>
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(182 100 100)"/>
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(227 100 100)"/>
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(272 100 100)"/>
+          <path d="M100 100 L100 38 A62 62 0 0 1 143.8 56.2Z" transform="rotate(317 100 100)"/>
+        </g>
+        <circle cx="100" cy="100" r="7" fill="#000"/>
+      </g>
+      <path d="M94 176 Q100 186 100 200 Q100 186 106 176Z" fill="#F5C400"/>
+      <rect x="97" y="176" width="6" height="26" rx="3" fill="#F5C400"/>
+      <circle class="drop" cx="100" cy="212" r="9" fill="#F5C400"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="loader"><img src="assets/lemon-icon.png" alt=""></div>
+<div class="cur"></div><div class="cur2"></div>
+
+<nav id="nav">
+  <a href="#" class="logo brand"><img class="li" src="assets/lemon-icon.png" alt=""><img class="lt" src="assets/lemon-text.png" alt="lemon"></a>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#trabajos">Trabajos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="btn hov">Hablemos →</a>
+  <button class="burger" onclick="nav.classList.toggle('open')">☰</button>
+</nav>
+
+<header class="hero">
+  <canvas id="fx"></canvas>
+  <div>
+    <div class="tag"><i></i> Agencia de marketing integral</div>
+    <h1>
+      <span class="word"><span>Exprimimos</span></span><br>
+      <span class="word"><span style="animation-delay:.12s">el <span class="y">jugo</span></span></span><br>
+      <span class="word"><span style="animation-delay:.24s">de tu <span class="rot" id="rot">marca</span></span></span>
+    </h1>
+    <p>Estrategia, diseño, contenido y publicidad digital en un solo lugar. Convertimos ideas ácidas en resultados dulces.</p>
+    <div class="cta">
+      <a href="#contacto" class="btn hov">Quiero crecer 🍋</a>
+      <a href="#trabajos" class="btn ghost hov">Ver trabajos</a>
+    </div>
+  </div>
+  <img class="lemon-big" id="bigLemon" src="assets/lemon-icon.png" alt="Logo de Lemon">
+  <div class="scroll-ind"></div>
+</header>
+
+<div class="marquee"><div>
+  <span>Branding</span>✦<span>Redes Sociales</span>✦<span>Diseño Web</span>✦<span>Publicidad Digital</span>✦<span>Fotografía</span>✦<span>Contenido</span>✦
+  <span>Branding</span>✦<span>Redes Sociales</span>✦<span>Diseño Web</span>✦<span>Publicidad Digital</span>✦<span>Fotografía</span>✦<span>Contenido</span>✦
+</div></div>
+
+<section id="servicios">
+  <div class="sec-head rv">
+    <div><span class="kicker">Lo que hacemos</span><h2>Servicios con <em>sabor</em><br>a resultados</h2></div>
+    <p>Cada gajo de nuestro trabajo cumple una función. Juntos, forman una estrategia completa para tu negocio.</p>
+  </div>
+  <div class="grid">
+    <div class="card rv tilt"><span class="n">01</span><div class="ic">🎨</div><h3>Branding & Identidad</h3><p>Logos, paletas y manuales de marca que se recuerdan a la primera mirada.</p></div>
+    <div class="card rv tilt"><span class="n">02</span><div class="ic">📱</div><h3>Gestión de Redes</h3><p>Contenido estratégico para Instagram, Facebook y TikTok que conecta y convierte.</p></div>
+    <div class="card rv tilt"><span class="n">03</span><div class="ic">🚀</div><h3>Publicidad Digital</h3><p>Campañas en Meta Ads y Google Ads optimizadas para cada peso invertido.</p></div>
+    <div class="card rv tilt"><span class="n">04</span><div class="ic">💻</div><h3>Diseño Web</h3><p>Landing pages y sitios rápidos, modernos y pensados para vender.</p></div>
+    <div class="card rv tilt"><span class="n">05</span><div class="ic">📸</div><h3>Foto & Video</h3><p>Producción audiovisual que hace brillar tus productos y tu equipo.</p></div>
+    <div class="card rv tilt"><span class="n">06</span><div class="ic">📊</div><h3>Estrategia & Analítica</h3><p>Datos claros, decisiones inteligentes y reportes que sí se entienden.</p></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat rv"><b data-c="150">0</b><span>+ Marcas impulsadas</span></div>
+  <div class="stat rv"><b data-c="320">0</b><span>% Crecimiento promedio</span></div>
+  <div class="stat rv"><b data-c="2">0</b><span>M+ Personas alcanzadas</span></div>
+  <div class="stat rv"><b data-c="98">0</b><span>% Clientes felices</span></div>
+</div>
+
+<section id="trabajos">
+  <div class="sec-head rv">
+    <div><span class="kicker">Portafolio</span><h2>Proyectos <em>recién</em><br>exprimidos</h2></div>
+    <a href="#contacto" class="btn ghost hov">Iniciar el tuyo →</a>
+  </div>
+  <div class="work">
+    <div class="item rv hov"><div class="bg bg1"></div><div class="arrow">↗</div><div class="info"><small>Branding</small><h3>Café Aurora</h3></div></div>
+    <div class="item rv hov"><div class="bg bg2"></div><div class="arrow">↗</div><div class="info"><small>Redes</small><h3>Fit Zone</h3></div></div>
+    <div class="item rv hov"><div class="bg bg3"></div><div class="arrow">↗</div><div class="info"><small>Web</small><h3>Nova Studio</h3></div></div>
+    <div class="item rv hov"><div class="bg bg4"></div><div class="arrow">↗</div><div class="info"><small>Publicidad</small><h3>Urban Market</h3></div></div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="sec-head rv"><div><span class="kicker">Cómo trabajamos</span><h2>De la semilla<br>a la <em>limonada</em></h2></div></div>
+  <div class="steps rv" id="steps"><div class="line"></div>
+    <div class="step"><div class="dot">1</div><h4>Descubrimos</h4><p>Conocemos tu marca, tu público y tus objetivos.</p></div>
+    <div class="step"><div class="dot">2</div><h4>Planeamos</h4><p>Diseñamos una estrategia a la medida de tu negocio.</p></div>
+    <div class="step"><div class="dot">3</div><h4>Creamos</h4><p>Producimos contenido, diseño y campañas con impacto.</p></div>
+    <div class="step"><div class="dot">4</div><h4>Medimos</h4><p>Analizamos, optimizamos y escalamos lo que funciona.</p></div>
+  </div>
+</section>
+
+<section class="testi rv">
+  <span class="kicker">Testimonios</span>
+  <p class="quote" id="quote"></p>
+  <div class="who" id="who"></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="cta-big" id="contacto">
+  <span class="kicker rv">¿Listo?</span>
+  <h2 class="rv">Hagamos<br><span>limonada</span> 🍋</h2>
+  <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset()">
+    <input placeholder="Tu nombre" required>
+    <input type="email" placeholder="Tu correo" required>
+    <select required><option value="">¿Qué necesitas?</option><option>Branding</option><option>Redes sociales</option><option>Publicidad digital</option><option>Diseño web</option><option>Todo el paquete 🍋</option></select>
+    <textarea placeholder="Cuéntanos sobre tu proyecto"></textarea>
+    <button class="btn hov">Enviar mensaje →</button>
+    <p class="ok">¡Gracias! Te contactaremos muy pronto 🍋</p>
+  </form>
+</section>
+
+<footer>
+  <a href="#" class="logo brand"><img class="li" src="assets/lemon-icon.png" alt=""><img class="lt" src="assets/lemon-text.png" alt="lemon"></a>
+  <div class="social">
+    <a class="hov" href="https://www.instagram.com/lemonmarketingintegral/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 100 10.4 5.2 5.2 0 000-10.4zm0 8.6a3.4 3.4 0 110-6.8 3.4 3.4 0 010 6.8zm5.4-9.9a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+    <a class="hov" href="https://www.facebook.com/profile.php?id=100090971498258" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1C17.2 2.1 15.9 2 14.5 2 11.6 2 9.5 3.7 9.5 7v2.5h-3v4h3V22h4.5z"/></svg></a>
+  </div>
+  <small>© 2026 Lemon Marketing Integral. Hecho con 🍋</small>
+</footer>
+
+<a class="wa hov" href="#contacto" aria-label="Contacto"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+const nav=document.getElementById('nav');
+document.querySelectorAll("nav ul a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+addEventListener('load',()=>setTimeout(()=>loader.classList.add('done'),700));
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+// cursor
+const c1=document.querySelector('.cur'),c2=document.querySelector('.cur2');let mx=0,my=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx-4}px,${my-4}px)`});
+(function loop(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;c2.style.left=cx+'px';c2.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.hov,input,select,textarea').forEach(el=>{el.addEventListener('mouseenter',()=>c2.classList.add('big'));el.addEventListener('mouseleave',()=>c2.classList.remove('big'))});
+
+// rotating word
+const words=['marca','negocio','contenido','idea','historia'];let wi=0;const rot=document.getElementById('rot');
+setInterval(()=>{let w=words[wi=(wi+1)%words.length],t=rot.textContent;
+  let del=setInterval(()=>{t=t.slice(0,-1);rot.textContent=t||'​';if(!t){clearInterval(del);let i=0;let add=setInterval(()=>{rot.textContent=w.slice(0,++i);if(i===w.length)clearInterval(add)},80)}},50)},2800);
+
+// big lemon follows mouse
+const big=document.getElementById('bigLemon');
+addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*30,y=(e.clientY/innerHeight-.5)*30;big.style.translate=`${x}px ${y}px`});
+
+// particles
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');let P=[];
+function rs(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;P=Array.from({length:Math.min(90,innerWidth/14)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+.5}))}
+rs();addEventListener('resize',rs);
+(function draw(){ctx.clearRect(0,0,cv.width,cv.height);const r=cv.getBoundingClientRect();
+ P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+  const dx=p.x-(mx-r.left),dy=p.y-(my-r.top),d=Math.hypot(dx,dy);if(d<120){p.x+=dx/d*2;p.y+=dy/d*2}
+  ctx.fillStyle='rgba(245,196,0,.7)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+  for(let j=i+1;j<P.length;j++){const q=P[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<110){ctx.strokeStyle=`rgba(245,196,0,${.15*(1-dd/110)})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}});
+ requestAnimationFrame(draw)})();
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  const b=e.target.querySelector('[data-c]');if(b){const end=+b.dataset.c;let s=null;const f=t=>{s??=t;const k=Math.min((t-s)/1600,1);b.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
+
+// tilt + glow
+document.querySelectorAll('.tilt').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+  c.style.transform=`perspective(800px) rotateX(${(y/r.height-.5)*-10}deg) rotateY(${(x/r.width-.5)*10}deg)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// testimonials
+const T=[['Lemon transformó nuestras redes: <b>triplicamos las ventas</b> en solo cuatro meses.','María G. — Café Aurora'],
+['Creativos, rápidos y siempre pendientes. <b>Nuestra marca por fin tiene personalidad.</b>','Carlos R. — Fit Zone'],
+['Las campañas de Lemon nos trajeron <b>más clientes que nunca</b>. 100% recomendados.','Ana L. — Urban Market']];
+let ti=0;const qe=document.getElementById('quote'),we=document.getElementById('who'),de=document.getElementById('dots');
+T.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>show(i);de.appendChild(b)});
+function show(i){ti=i;qe.style.opacity=0;setTimeout(()=>{qe.innerHTML='“'+T[i][0]+'”';we.textContent=T[i][1];qe.style.opacity=1},300);[...de.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+show(0);setInterval(()=>show((ti+1)%T.length),5000);
+</script>
+</body>
+</html>
